@@ -1,8 +1,9 @@
+require("dotenv").config(); // MUST BE first
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const { generateKey, useKey } = require("./controllers/keyController");
-require("dotenv").config();
+const { useKey } = require("./controllers/keyController");
 
 const app = express();
 app.use(cors());
@@ -11,11 +12,11 @@ app.use(express.json());
 // Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
+  .catch((err) => console.error("MongoDB Error:", err));
 
-// Routes
-app.post("/generate", generateKey);
+// Only activate endpoint
 app.post("/activate", useKey);
 
 // Start server
-app.listen(3000, () => console.log("Server running on port 3000"));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
